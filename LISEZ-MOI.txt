@@ -810,3 +810,14 @@ Version 265 — app réservée au mobile : styles « ordinateur » retirés
 - Sur ordinateur, l'app s'affiche maintenant en pleine fenêtre, sans cadre.
 - Déjà en place avant cette version : pas de zoom au toucher, pas de surbrillance au tap, hauteur d'écran mobile, zones sûres de l'iPhone.
 - Testé sur Chrome en taille iPhone seulement, pas sur iPhone.
+
+Version 266 — iOS 26 : ouverture / fermeture d'une carte, défauts relevés sur ton enregistrement d'écran (1 124 images)
+Défauts corrigés :
+- Le titre « Cartes » apparaissait d'un coup en haut à gauche à chaque ouverture quand la liste avait défilé (il était pourtant caché juste avant), puis se floutait. Il part maintenant de son état réel : s'il est caché, il reste caché. Même chose à la fermeture.
+- Pendant un glissement de la carte vers le bas, un bout du titre (« rtes ») apparaissait à côté de la croix. Le titre ne bouge plus tant qu'une carte est ouverte ou en mouvement.
+Fluidité (sur l'enregistrement, l'iPhone tombe à environ 40 images/s pendant l'ouverture et la fermeture, au lieu de 60) :
+- Ouverture : le flou des autres cartes est fait une seule fois pour toute la pile, au lieu d'un flou par carte (8 calques flous en même temps avec 9 cartes).
+- Fermeture : la liste, le halo et les boutons de la fiche sont retirés de l'affichage dès qu'ils sont effacés (175 ms) ; ils restaient présents, flous et invisibles, jusqu'à la fin.
+- Le rythme et les trajectoires ne changent pas ; à l'ouverture, le flou de la pile est légèrement différent là où les cartes se chevauchent.
+Ce que je n'ai pas pu vérifier : la fluidité réelle. Elle ne se mesure que sur l'iPhone ; un nouvel enregistrement d'écran dira si les 40 images/s ont disparu.
+Non changé : iOS 18, le mode clair, la chorégraphie elle-même. Testé sur Chrome seulement (image par image, horloge contrôlée), pas sur iPhone.
