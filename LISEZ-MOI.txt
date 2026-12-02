@@ -1,0 +1,812 @@
+POCHE — version PWA installable (sans compilation)
+
+1. Mettre ce dossier en ligne (HTTPS obligatoire pour une PWA) :
+   - Netlify Drop : ouvrir https://app.netlify.com/drop et glisser le dossier.
+   - ou Cloudflare Pages / GitHub Pages : envoyer les fichiers tels quels.
+2. Ouvrir l'adresse obtenue dans Safari sur l'iPhone.
+3. Partager -> "Sur l'écran d'accueil". Ouvrir Poche depuis l'icône.
+4. Triple appui sur le fond de l'écran "Cartes" pour lancer l'écran Apple Pay.
+
+Simulation visuelle : aucun paiement réel n'est effectué.
+
+LOGO DE L'APPLICATION (icône sur l'écran d'accueil)
+- Logo iOS 26 : remplacez le fichier  icons/ios 26 logo.png
+- Logo iOS 18 : remplacez le fichier  icons/ios 18 logo.png
+  (PNG carré, idéalement 1024 x 1024, sans transparence ; gardez exactement le même nom)
+- L'app choisit toute seule le bon logo selon le style (iOS 26 ou iOS 18).
+- L'icône de l'écran d'accueil est figée au moment de l'ajout : après avoir changé
+  un logo (ou le style), supprimez l'icône puis refaites « Sur l'écran d'accueil ».
+
+METTRE A JOUR LE SITE (sans perdre tes cartes)
+- Netlify : ouvre TON site existant -> onglet "Deploys" -> glisse le dossier dans la zone
+  "Need to update your site? Drag and drop your site output folder here".
+- Ne repasse PAS par app.netlify.com/drop : ça crée une nouvelle adresse, et une nouvelle adresse
+  = cartes, visuels et réglages vides (ils sont enregistrés par adresse).
+- Ensuite, ferme complètement l'app (balayer vers le haut) et rouvre-la deux fois.
+  Vérifie le numéro "version" dans les réglages de l'app.
+
+NOTIFICATIONS (site / écran d'accueil)
+- Autorise les notifications quand l'app le demande (ou Réglages iPhone > Notifications > Cartes).
+- "Carte ajoutée" : « « Visa Gold » est prête pour Apple Pay. »
+- Paiement : nom de la banque en titre, puis commerçant et montant.
+- Limite d'Apple pour les sites : l'icône est toujours le logo de l'app et la ligne
+  « from Cartes » ne peut pas être enlevée. Le logo de la banque à la place de l'icône
+  n'est possible qu'avec l'app native (voir le dossier "cartes-ios-natif").
+
+RECHERCHE DES CARTES (version 189)
+- Quand tu tapes le numéro d'une carte, l'app trouve toute seule : la banque, le réseau,
+  débit ou crédit, le niveau (Gold, Platinum…), le pays, et l'image de la carte si elle existe.
+  Exemple : 5131 01… -> « Mastercard Gold », Crédit Agricole.
+- Seuls les 6 à 8 premiers chiffres sont envoyés, jamais le numéro complet.
+- La base vient de ton outil « Curve Checker ». Elle est rangée dans le dossier "recherche/"
+  (ton outil y est aussi : https://TON-SITE/recherche/). Laisse ce dossier avec le reste quand tu mets en ligne.
+- C'est automatique, il n'y a rien à régler : l'image trouvée devient l'image de la carte.
+
+
+CARTE DU LIEU (version 200)
+- Le dossier « carte » contient le moteur de carte (MapLibre) et les polices des noms de rues : il doit rester à côté d'index.html quand vous déposez le site sur Netlify.
+- Le fond de carte vient d'OpenFreeMap (données OpenStreetMap) ; la recherche d'adresse et le nom de la ville viennent d'OpenStreetMap (Nominatim). Il faut une connexion Internet.
+- Pour placer un commerçant : maintenez le montant d'une transaction > « Position sur la carte », puis maintenez le doigt sur la carte. Ensuite, maintenez la carte dans le détail de la transaction pour changer le lieu.
+- Application de la banque (page « Données de la carte ») : maintenez la ligne de l'application pour choisir le logo, le nom et le sous-titre.
+
+DÉTAIL D'UNE TRANSACTION AVEC LA CARTE, VERSION iOS 18 (version 201)
+- En style iOS 18 : marges et coins comme Cartes sous iOS 18, épingle bleu pâle avec punaise,
+  quadrillage gris pendant le chargement puis la carte et ses noms en fondu, barre du haut
+  translucide quand on fait défiler, ouverture / retour avec le même ressort que l'iPhone.
+- Toujours pareil pour changer le lieu : maintenez la carte, puis maintenez le doigt à l'endroit voulu, puis OK.
+- Le style iOS 26 n'a pas changé.
+
+ANIMATIONS ET ÉCRANS iOS 18 (version 202)
+- Ouverture d'une carte : la carte monte avec un petit rebond, les cartes du dessous glissent
+  vers le bas et se floutent, la liste apparaît en fondu (comme Cartes sous iOS 18).
+- Fermeture (OK) : la liste suit la carte puis tombe en s'effaçant, les cartes du dessus
+  redescendent, celles du dessous remontent à la fin.
+- Menu « ⋯ » : sort du bouton et se replie comme sur l'iPhone.
+- « Données de la carte » : même page que sur l'iPhone (Appeler / E-mail / Site web,
+  application, Transport express, adresse de facturation…), poussée depuis la droite.
+  Les réglages de l'app (ajouter une transaction, changer le visuel…) sont dans « Informations de la carte ».
+- Dates des transactions en iOS 18 : « Lundi », « Dimanche »… puis la date (08/10/2026).
+- Le style iOS 26 n'a pas changé.
+
+SAISIE MANUELLE DE LA CARTE EN iOS 18 (version 203)
+- « Données de la carte » s'affiche en plein écran comme sur l'iPhone : « < Retour » en haut à gauche,
+  « Suivant » en haut à droite (grisé tant que les champs ne sont pas remplis), plus de bouton en bas.
+- Titre sur deux lignes, champs Nom / Numéro, pavé numérique avec la barre « Scanner la carte avec la caméra ».
+- Expiration : la roue s'ouvre sur le mois et l'année en cours, avec la croix pour effacer.
+- Après « Suivant » : « Ajout de la carte » avec la roue de chargement et « Contact de l'émetteur de la carte… ».
+- Pour fermer le pavé ou la roue : touchez l'écran en dehors des champs.
+- Le style iOS 26 n'a pas changé.
+
+LOGOS iOS 18 ET iOS 26 (version 204)
+- Les deux logos de l'écran d'accueil sont maintenant les vôtres (ceux de votre site Netlify) :
+  icons/ios 18 logo.png (Cartes style iOS 18) et icons/ios 26 logo.png (Cartes style iOS 26).
+- Ils sont gardés dans toutes les versions suivantes.
+- Pour voir le nouveau logo sur l'iPhone : supprimez l'icône de l'écran d'accueil puis ajoutez-la à nouveau.
+
+FEUILLE « RECEVEZ DES ALERTES » EN MODE SOMBRE (version 205)
+- En mode sombre, l'illustration du haut (écran verrouillé avec la notification) est maintenant sombre aussi
+  sur l'iPhone. Avant, elle restait blanche sur iPhone.
+- Le mode clair n'a pas changé.
+
+CLAVIER, ROUE DES DATES ET POLICES EN iOS 26 (version 206)
+- Pavé numérique : mêmes mesures que le pavé de l'iPhone (touches 121 × 48 pt, écarts 6 pt), chiffres un peu plus grands,
+  fond du pavé plus sombre que la page, touche effacer redessinée.
+- Roue de la date d'expiration : fond sombre comme le clavier (au lieu du gris clair), sélection en pilule arrondie
+  presque sur toute la largeur, mois et années placés vers le centre, ligne choisie sans gras, roue un peu plus haute.
+  Elle s'ouvre sur le mois et l'année en cours (ex. 11/26).
+- « Données de la carte » : titre en gras, sous-titre coupé comme sur l'iPhone, libellés et valeurs en 17 pt,
+  valeurs plus proches des libellés, texte d'information en 14 pt et en blanc.
+- Le clavier des lettres (champ Nom) est celui de l'iPhone : son apparence ne dépend pas de l'app.
+- Le style iOS 18 n'a pas changé.
+
+COULEUR AUTOMATIQUE DES 4 DERNIERS CHIFFRES (version 207)
+- Sur une carte avec une image, l'app regarde la zone en bas à gauche où sont écrits les chiffres :
+  si elle est claire, les chiffres (et les 4 points) passent en noir ; si elle est foncée, ils restent en blanc.
+- Si vous avez choisi vous-même une couleur pour les chiffres (dans la modification de la carte), elle est gardée.
+  Sans choix, aucune pastille n'est cochée : la couleur est automatique.
+
+TES NOUVEAUX LOGOS (version 208)
+- icons/ios 18 logo.png et icons/ios 26 logo.png sont ceux de ton site Netlify (comforting-pastelito) :
+  le logo iOS 18 est le fichier identique, le logo iOS 26 a exactement les mêmes pixels (fichier plus léger).
+- Choix du logo : l'app regarde d'abord la version de Safari (« Version/26 »), car iOS 26 annonce encore « OS 18 »
+  dans son identifiant. C'est la correction faite sur ton site, elle est gardée.
+
+FLUIDITÉ (version 209) — les animations n'ont pas changé
+- Les images des cartes sont préparées à l'avance : la première ouverture d'une carte ne bloque plus en attendant l'image.
+- Les dates et les montants de la liste des transactions sont calculés plus vite (le format est créé une seule fois).
+- Le reflet des boutons du haut fait moins de travail (pas de calcul en double, rien quand l'app est cachée ou pendant
+  l'ouverture/fermeture d'une carte).
+- La mise à jour des « Il y a … » toutes les 15 secondes ne tourne plus quand l'app est en arrière-plan.
+- Si l'app semble plus lente certains jours : le mode Économie d'énergie de l'iPhone limite les animations à 30 images
+  par seconde, et un iPhone chaud ou avec peu de mémoire libre ralentit aussi.
+
+HAUT ET BAS DE LA LISTE COMME SUR CARTES (version 210) — style iOS 26, relevé image par image sur ton enregistrement
+- Effet noir en haut (mode sombre) : un voile noir sans flou, plus foncé (≈ 73 % sous l'heure) et qui descend plus bas
+  (jusqu'à ~90 pt sous la barre). Il apparaît en 0,2 s dès que le contenu passe sous la barre, et repart pareil en remontant.
+- En bas de la liste, un défilement lancé ne s'arrête plus net : les cartes dépassent un peu (selon la vitesse du doigt)
+  puis reviennent en place, comme sur l'iPhone. On peut les rattraper du doigt pendant le mouvement.
+- Quand on tire la liste vers le haut puis qu'on lâche, le retour suit maintenant le même ressort que Cartes (un peu plus long).
+- La marge sous la dernière carte était déjà la même que sur Cartes : elle n'a pas changé.
+- Le mode clair et le style iOS 18 n'ont pas changé.
+
+« APPROCHER DU LECTEUR » REFAIT SUR TON ENREGISTREMENT (version 211) — style iOS 26, mesuré image par image (60 images/s)
+- Écran du code : il apparaît un peu plus bas puis monte d'un coup souple (comme sur l'iPhone) au lieu de glisser depuis le bas
+  de l'écran. Après le bon code, il redescend avec le même genre de ressort ; « Payer avec le code » s'efface dès qu'il est
+  découvert, puis l'icône du lecteur arrive en fondu, le téléphone commençant bien droit.
+- Retour à la liste (toucher la pile du bas ou la carte) : la carte choisie tombe vers la pile puis la liste s'ouvre.
+  · Avec Face ID : la liste s'ouvre presque tout de suite et la carte rejoint sa place (relevé sur ta 2e partie de vidéo).
+  · Sans Face ID (paiement avec le code) : la carte rentre entièrement dans la pile, puis toute la liste remonte (1re partie).
+  L'icône du lecteur s'efface pendant que la carte descend.
+- Fin du choix d'une carte : la pile du bas ne clignote plus.
+- Halo autour de la carte : aucun avec Face ID ; sans Face ID, un halo léger de la couleur de la carte, plus marqué dessous,
+  qui suit la carte quand elle bouge (avant, le halo était fort et apparaissait d'un coup à la fin).
+- Sans Face ID, comme sur l'enregistrement : carte du haut 3 pt plus haut et cartes de la liste un peu plus étroites.
+- « Approchez du lecteur » est en gris aussi avec Face ID, comme sur l'enregistrement.
+- Le clavier du code n'apparaît pas sur les enregistrements d'écran de l'iPhone (il est masqué par iOS) : il n'a pas changé.
+- Le mode clair, l'accueil, les autres écrans et le style iOS 18 n'ont pas changé.
+
+BOUTON + COMME SUR CARTES (version 212) — style iOS 26, relevé à 60 images/s sur ton enregistrement
+- À l'appui, la bulle de verre du + grossit (environ ×1,4) et devient gris clair en ~0,2 s, avec les reflets en haut à gauche
+  et en bas à droite ; elle se relie à la pastille « recherche / … » par un pont de verre, comme sur l'iPhone.
+- Au relâché, le + devient la roue de chargement (branches blanches qui prennent ensuite leur traîne), la bulle s'assombrit
+  et reprend sa taille.
+- La feuille « Ajouter à Cartes » monte ~80 ms après le relâché (avant : 0,7 s d'attente), très vite au départ puis en
+  ralentissant, et le fond s'assombrit en même temps.
+- À l'ouverture de la feuille, le fond ne saute plus vers le bas.
+- Le style iOS 18 n'a pas changé ; l'accueil et les autres écrans sont identiques.
+
+ÉCRAN « DONNÉES DE LA CARTE » (version 213) — style iOS 26
+- Le texte sous les champs (« Votre nom, le numéro complet… ») est maintenant gris, comme le sous-titre, et non plus blanc.
+- Champ Nom : la touche en bas à droite du clavier est « retour » (↵) comme sur Cartes, au lieu de la flèche « suivant ».
+- La barre ^ v ✓ au-dessus du clavier est ajoutée par iOS pour toutes les apps web : elle ne peut pas être retirée
+  tant qu'on utilise le clavier de l'iPhone.
+
+CLAVIER DU CHAMP NOM COMME SUR CARTES (version 214) — style iOS 26
+- Le champ Nom ouvre maintenant un clavier AZERTY dessiné par l'app (comme le pavé du numéro) : plus de barre ^ v ✓.
+- Mesures prises sur ta capture du clavier : touches 32 × 43 pt, mêmes écarts, mêmes coins arrondis, même gris,
+  barre de suggestions vide avec ses 2 séparateurs, touches ⇧, effacer, 123, espace et retour (↵ gris), smiley et micro.
+- Majuscule automatique au début de chaque mot (« Fernand Dupont »), double appui sur ⇧ = verrouillage majuscules.
+- Effacer : maintenir pour effacer en continu. 123 puis #+= pour les chiffres et symboles.
+- Appui long sur e, a, i, o, u, c, y, n, s, z : choix des accents (é è ê ë…), glisser puis relâcher.
+- Le ✓ est juste au-dessus du clavier et le contenu remonte un peu, comme sur ta photo de Cartes : le texte n'est plus
+  caché par le clavier.
+- Texte d'information un peu plus petit et espacements du haut resserrés pour couper les lignes comme sur Cartes
+  (8 lignes : « … Apple Pay et pour »).
+- Le smiley et le micro sont affichés mais ne font rien (pas de clavier emoji ni de dictée dans une app web).
+- Le pavé du numéro, l'expiration, le style iOS 18 et les autres écrans n'ont pas changé.
+
+FLUIDITÉ (version 215) — les animations n'ont pas changé (mêmes ressorts, mêmes durées, mêmes images)
+- Sur iPhone, Safari ne confie pas au compositeur graphique les animations « ressort » écrites avec une courbe linear()
+  (confirmé par un ingénieur WebKit : « nous ne pouvons pas utiliser les animations accélérées avec linear() »).
+  Elles tournaient donc sur le fil principal : 60 images/s au mieux, et des à-coups dès que l'app travaille
+  (par exemple pendant qu'une carte ou une feuille se construit).
+- Chaque ressort est maintenant écrit en images clés avec exactement les mêmes positions : l'iPhone le joue lui-même,
+  jusqu'à 120 images/s sur les écrans ProMotion, même si l'app est occupée. Vérifié image par image : écart < 0,001 px.
+  Concerné : ouverture et fermeture d'une carte (iOS 26 et 18), choix d'une carte dans « Approcher du lecteur »,
+  écran du code, feuille « Ajouter à Cartes » et son fond, menu ⋯ et feuilles iOS 18, carte du lieu.
+- Rebond en bas de la liste, retour après une traction et détail d'une transaction (poussé depuis la droite) :
+  la même trajectoire est calculée d'avance au lieu d'être recalculée image par image en JavaScript.
+- Titre « Cartes » (iOS 26) : il suit maintenant le défilement directement (animation liée au défilement),
+  sans attendre le JavaScript ; position identique au pixel près. Le fondu du titre n'a pas changé.
+- Voile noir en haut (iOS 26, sombre) : même montée linéaire de 0,2 s, jouée par l'iPhone au lieu d'une boucle JS.
+- Moins de calculs pendant le défilement (une variable de style recalculée sur toute la page à chaque image a été retirée)
+  et moins de mesures forcées au début de l'ouverture/fermeture d'une carte.
+- Non modifié : la bulle du bouton +, encore animée par l'app (changer sa technique aurait demandé de refaire
+  son comportement quand on tape vite ; il est petit et court).
+
+LOGO DE L'APP (version 216)
+- Les deux logos (« icons/ios 26 logo.png » et « icons/ios 18 logo.png ») avaient leurs propres coins arrondis
+  et du blanc autour (une marge de 10 % sur le logo iOS 18). L'iPhone arrondit lui-même les icônes, avec un arrondi
+  différent : le blanc dépassait dans les coins et sur les bords.
+- Les logos sont maintenant des carrés pleins, sans blanc ni bord en relief : le fond noir va jusqu'au bord,
+  avec le même dégradé, et c'est l'iPhone qui fait l'arrondi.
+- Couleurs plus claires : la pochette et le bas des cartes sont éclaircis, sans changer la teinte.
+  Le jaune et le rouge, déjà au maximum, ne bougent pas. Le dessin du logo n'a pas changé.
+- Les originaux ne sont pas dans le zip ; pour les remettre, il suffit de remplacer les deux fichiers.
+- L'iPhone garde l'icône d'origine tant que l'app reste sur l'écran d'accueil : pour voir la nouvelle,
+  il faut retirer l'app de l'écran d'accueil puis la rajouter depuis Safari.
+  Attention : retirer l'app peut effacer ses données (cartes ajoutées, transactions).
+
+FERMETURE D'UNE CARTE EN STYLE iOS 18 (version 217)
+- Bug corrigé : en fermant une carte, la liste « Dernières transactions » (ou la ligne « … est prête pour
+  Apple Pay ») passait par-dessus la carte qui redescend dans la pile.
+- Cause 1 (fermeture en faisant glisser la carte vers le bas) : les styles posés pendant le glissement restaient
+  sur la liste et bloquaient ses animations ; la liste restait figée pendant que la carte descendait.
+  La liste repart maintenant de sa position, suit la carte puis s'efface comme prévu.
+- Cause 2 (fermeture par « OK » ou en touchant la carte) : la carte de l'accueil était dessinée sous la feuille
+  de détail. Si la liste prenait du retard, elle passait donc devant. La carte descend maintenant dans une copie posée
+  au-dessus de la liste mais sous l'en-tête flou, comme à l'ouverture, et la liste ne peut plus passer devant.
+- Le fondu de toute la feuille de détail (qui contient des matériaux flous) est remplacé par le même fondu fait
+  élément par élément (liste, « OK », « … », en-tête). C'est sans doute ce fondu global qui faisait tout figer dans Safari
+  au milieu de la fermeture : c'est la piste la plus probable, je n'ai pas pu la vérifier sur iPhone.
+- Testé dans Chrome uniquement : la fermeture par « OK » est identique au pixel près à la version 216 ;
+  le style iOS 26 n'est pas modifié.
+
+CONTOUR DES CARTES NOIRES ET BLANCHES (version 218)
+- Carte noire en mode sombre : contour fin blanc (blanc à 50 %), pour qu'elle se détache du fond noir.
+- Carte blanche en mode clair : contour fin noir (noir à 25 %), pour qu'elle se détache du fond clair.
+- La couleur est détectée toute seule en regardant le pourtour de la carte : son image (photo ou visuel de banque)
+  ou son dégradé de couleur. Une carte « graphite » (gris très foncé) compte comme noire.
+- Les autres cartes gardent leur liseré habituel, quasi invisible. Le contour change si on passe du mode clair
+  au mode sombre. Il apparaît partout où la carte est affichée (accueil, détail, paiement…).
+- Pour régler l'intensité : dans index.html, chercher « v218 — contour des cartes » et changer les valeurs ,.5 (blanc)
+  et ,.25 (noir).
+
+CONTOUR DES CARTES — RÉGLAGES (version 219)
+- Carte noire en mode sombre : trait gris de 1 pt (gris 107/255), le même que sur la capture de référence.
+- Carte blanche en mode clair : le même trait, en version foncée (gris 140/255).
+- Le trait est maintenant dessiné par-dessus l'image de la carte, à l'intérieur du bord : les bords de la photo
+  (coins arrondis, liserés clairs) ne débordent plus, donc plus de petites bosses ni de raccords.
+- « Blanche » veut dire vraiment blanche : très claire ET sans couleur (blanc, argent, gris très clair).
+  Une carte jaune, crème ou de toute autre couleur n'a pas de contour.
+- Les cartes très foncées (noir, graphite, bleu nuit presque noir) ont le contour en mode sombre.
+
+LUEUR SOUS UNE CARTE NOIRE (version 220)
+- Style iOS 26, mode sombre, carte ouverte : la lueur sous la carte est une copie floue de la carte.
+  Pour une carte noire, elle était noire, donc invisible.
+- Maintenant, sous une carte noire, une lueur grise douce (comme pour une carte gris moyen) l'entoure et la détache du fond,
+  et par-dessus, les couleurs de la carte restent (ex. le rouge-orangé sous le logo Mastercard).
+- Les autres cartes, le mode clair et le style iOS 18 (qui n'a pas de lueur) ne changent pas.
+
+LUEUR SOUS UNE CARTE NOIRE — PLUS DISCRÈTE (version 221)
+- La lueur grise ajoutée en version 220 était trop forte : elle est deux fois moins lumineuse (gris #4a4a4e au lieu de #8e8e93).
+- Pour la régler : dans index.html, chercher « v220-v221 — lueur sous une carte noire » et changer la couleur #4a4a4e
+  (plus foncé = plus discret). Pour l'enlever complètement, supprimer les deux lignes qui suivent ce commentaire.
+
+LIQUID GLASS — DÉFORMATION SUR LE BORD DES BOUTONS EN VERRE (version 222)
+- Sur les vrais boutons en verre d'iOS 26, ce qui passe dessous est tordu sur le bord : près du contour, l'image est
+  comprimée et renversée, comme à travers une lentille. Le centre reste net.
+- Safari (donc l'app sur iPhone) ne sait pas appliquer cette déformation au fond d'un élément : ce n'était visible que
+  dans Chrome. La version 222 la reconstruit autrement : chaque bouton en verre a, juste derrière lui, une copie légère
+  de ce qui défile dessous, retournée et réduite dans l'anneau du bord (haut, bas, gauche, droite). Le verre applique
+  lui-même son flou, sa teinte et ses reflets par-dessus. La copie suit le défilement sans décalage.
+- Boutons concernés : à l'accueil, « + » et la pilule recherche / « … » ; dans le détail d'une carte, « Payer avec le code ».
+  Les boutons du haut du détail n'en ont pas : le contenu sous eux est caché par le dégradé presque noir de l'en-tête.
+- Ce n'est pas un vrai calcul optique : le léger dédoublement de couleurs du verre d'Apple n'est pas reproduit.
+- Accessibilité : la copie est invisible pour VoiceOver et le clavier (rien n'est lu ni sélectionnable deux fois).
+  Avec « Réduire la transparence » ou « Augmenter le contraste », la déformation est retirée.
+- Fluidité : la copie est refaite seulement au repos (jamais pendant l'ouverture ou la fermeture d'une carte, ni pendant
+  un défilement ou une animation). Elle est masquée pendant les transitions, puis réapparaît d'un coup.
+- Style iOS 18 : rien ne change.
+- Pour l'enlever : dans index.html, chercher « v222 — Liquid Glass : réfraction » et supprimer tout ce script.
+
+LIQUID GLASS — EFFET ARC-EN-CIEL SUR LE BORD (version 223)
+- Sur le vrai verre d'iOS 26, le bord décompose légèrement la lumière : là où un contour net passe sous l'anneau
+  (une croix, un trait, le bord d'une carte), il se sépare en franges rouge, jaune, cyan et bleu, comme à travers un prisme.
+- La version 223 le reproduit : la copie déformée de la version 222 est faite trois fois (rouge, vert, bleu), chacune
+  avec sa propre déviation (le bleu un peu plus que le rouge), puis les trois sont additionnées. Là où il n'y a pas de
+  contour, les couleurs restent exactement les mêmes ; au pli intérieur de l'anneau les franges disparaissent, et elles
+  sont les plus larges tout au bord.
+- Mêmes boutons que la version 222 (« + », recherche / « … », « Payer avec le code »). En mode clair, le verre est
+  presque blanc : l'effet y est très discret, comme sur l'iPhone.
+- Accessibilité : rien n'est lu ni sélectionnable en plus ; avec « Réduire la transparence » ou « Augmenter le contraste »,
+  déformation et arc-en-ciel sont retirés. Le contraste des icônes ne change pas. L'effet est fixe (pas de clignotement).
+- Pour régler l'intensité : dans index.html, chercher « var DSP= » (0.15 par défaut ; 0 = sans arc-en-ciel, 0.22 = très marqué).
+- Style iOS 18 : rien ne change.
+
+TEXTES À LA MÊME PLACE QUE SUR LE VRAI APPLE PAY + COULEURS DU LOGO (version 224)
+- Cause principale trouvée : sur iPhone, Safari applique déjà tout seul l'espacement des lettres prévu par Apple pour
+  la police du système (SF Pro). L'app ajoutait par-dessus le même espacement (copié de la table d'Apple) : il était donc
+  appliqué deux fois. Résultat : textes trop serrés (ou le grand titre « Cartes » trop large) et retours à la ligne
+  différents du vrai. Désormais, quand la police du système Apple est présente (iPhone, iPad, Mac/Safari), l'espacement
+  ajouté par l'app est retiré et seul celui d'Apple reste. Ailleurs (Chrome sur ordinateur) rien ne change.
+  Exceptions gardées telles quelles : chiffres du code de validation, numéro de carte saisi, points « •••• », lettres
+  du clavier numérique, textes dessinés sur les cartes et logos.
+- Positions recalées sur les captures envoyées (style iOS 26) :
+  · Bannière de l'accueil : titre et texte remontés de 2 à 4 pt.
+  · Feuille « Ajouter à Cartes » : blocs remontés (1 à 3 pt), texte de « Cartes trouvées pour vous » aligné à gauche
+    comme le vrai, dernière ligne (« Options de paiement fractionné ») moins haute, écart entre les blocs 35 pt.
+  · Mentions légales de l'écran d'introduction de la carte : descendues de 2,3 pt.
+  · Détail d'une transaction : marchand et date, ligne « État », « Total », boutons (52 pt de haut) et petits textes
+    gris remis à leur place (écarts restants ≤ 0,3 pt).
+  · Menu « … » de l'accueil : il se pose sur la barre du haut comme le vrai (il ne descend plus sous les boutons),
+    texte en 17 pt (au lieu de 19), icônes et texte décalés de 2 pt vers la droite, séparateurs presque pleine largeur,
+    rythme des lignes identique.
+- Logo iOS 26 (« icons/ios 26 logo.png ») : mêmes formes, couleurs refaites d'après la vraie icône Cartes d'iOS 26 —
+  bleu ciel, jaune pâle et rouge saumon en dégradé au lieu des couleurs vives, poche presque blanche et unie, fond noir
+  un peu plus clair en haut. Le logo iOS 18 ne change pas.
+  Sur l'iPhone, l'icône d'une app déjà ajoutée à l'écran d'accueil ne se met pas à jour toute seule : supprimer l'app
+  de l'écran d'accueil puis la rajouter depuis Safari.
+- Style iOS 18 : rien ne change (vérifié écran par écran).
+- Pour annuler la partie texte : dans index.html, supprimer le bloc <style id="v224-typo">.
+
+LOGO iOS 26 — COULEURS CORRIGÉES, MOINS CLAIR (version 225)
+- La version 224 avait éclairci le logo d'après une photo de référence où l'icône paraissait plus claire que sur ton
+  iPhone. Sur ta capture (vraie icône Cartes à gauche, la nôtre à droite), on voit que la nôtre était trop pâle :
+  poche et rebord presque blancs, cartes délavées. Mesure : luminosité moyenne du portefeuille 83 au lieu de 72.
+- La version 225 repart du logo d'origine (mêmes formes) et reprend les couleurs de la vraie icône, mesurées sur
+  ta capture (convertie de Display P3 en sRGB, l'espace de couleur du logo) :
+  · cartes bleu vif, jaune doré et rouge corail (au lieu de pastel) ;
+  · rebord gris beige, poche beige qui s'assombrit vers le bas, comme du verre dépoli épais ;
+  · fond gris anthracite plus clair en haut qu'en bas.
+  Écart de couleur moyen avec la vraie icône : 3,6 (à l'œil, presque identique) contre 11,3 en version 224.
+- Le logo iOS 18 ne change pas.
+- Sur l'iPhone : supprimer l'app de l'écran d'accueil puis la rajouter depuis Safari pour voir la nouvelle icône
+  (iOS garde l'ancienne image tant que l'app n'est pas rajoutée).
+
+LIQUID GLASS — BANDE NOIRE CORRIGÉE + LÉGER FLOU SOUS LES BOUTONS (version 226)
+- Sur ton enregistrement, dans les boutons « + » et recherche / « … », le haut restait noir et une image figée
+  remplaçait le contenu qui défilait dessous (avec de fines lignes rouge et bleue en bas). Cause : la copie déformée
+  qui crée la réfraction du bord (version 222) devait suivre le défilement grâce à une animation liée au défilement ;
+  sur iPhone elle ne bougeait pas, elle restait sur l'image du haut de page (la barre noire « Cartes »).
+- Corrections :
+  · l'animation n'utilise plus de variable dans ses images clés (point sensible de Safari) : une course fixe de
+    20 000 pt est ramenée au défilement exact par « animation-range » ;
+  · contrôle automatique : quand le défilement s'arrête, l'app vérifie que la copie est décalée exactement du
+    défilement. Si ce n'est pas le cas, elle passe une fois pour toutes en suivi par JavaScript (la copie suit alors
+    chaque défilement). Même contrôle pour le bouton « Payer avec le code » du détail d'une carte.
+- Flou : mesuré sur la vraie app Cartes (même enregistrement), ce qui passe sous le verre des boutons est flouté
+  d'environ 1,2 à 1,3 pt ; chez nous il n'y en avait pas du tout sur iPhone. Ajouté : flou de 1,3 pt sous les boutons
+  du haut et sous « Payer avec le code » (mode sombre iOS 26), en plus de l'assombrissement et de la saturation.
+  Le voile noir en haut de l'écran reste sans flou : sur la vraie app, le flou y est mesuré à zéro.
+- Accessibilité : avec « Réduire la transparence », le flou est retiré (comme la déformation) ; rien n'est lu en plus
+  par VoiceOver.
+- Mode clair et style iOS 18 : rien ne change (vérifié).
+- Pour régler le flou : dans index.html, chercher « v226-glass » et changer blur(1.3px) (0 = net, 2px = plus flou).
+
+LIQUID GLASS — DÉFORMATION EN DIRECT PENDANT LE MOUVEMENT (version 227)
+- Le bord des boutons en verre montre une copie déformée de ce qui passe dessous. Jusqu'ici, cette copie suivait
+  seulement le défilement vertical ; tout le reste n'était mis à jour qu'une fois l'écran immobile. D'où des bugs :
+  · les cartes qui s'empilent en haut quand on fait défiler (elles « collent » sous la barre) n'étaient pas suivies :
+    le verre montrait les cartes à leur ancienne place ;
+  · quand on fait glisser les bannières (« Utilisez Apple Pay… » → « Cartes et billets »), le verre gardait l'image
+    de la bannière précédente ;
+  · même chose quand on tire la pile vers le bas ou qu'on déplace une carte.
+- Maintenant, image par image, tant que quelque chose bouge (doigt, défilement, transition) : chaque carte et
+  chaque bannière est suivie à sa place réelle et sa copie déformée se déplace avec elle. Au repos, le suivi
+  s'arrête tout seul (pas de batterie consommée pour rien).
+- Défilement : si l'animation liée au défilement de Safari ne suit pas en direct (en retard de plus de quelques
+  images pendant le mouvement), l'app passe d'elle-même au suivi image par image en JavaScript.
+- Rien ne change pour l'accessibilité (copie invisible pour VoiceOver, retirée avec « Réduire la transparence »),
+  pour le mode clair ni pour le style iOS 18.
+
+LIQUID GLASS — CLIGNOTEMENTS, À-COUPS ET MAUVAISE IMAGE CORRIGÉS (version 228)
+Ce que tu as signalé sur la version 227 : le verre clignote / saute, le défilement est saccadé, le verre montre une
+mauvaise image. Trois causes trouvées :
+- La version 227 faisait suivre la copie déformée par JavaScript, image par image, pendant le défilement. Or sur
+  iPhone (iOS 26.4 et plus), Safari fait défiler la page et joue les animations liées au défilement hors du fil
+  JavaScript : le JavaScript arrive toujours un peu en retard. D'où le verre qui « saute » et la mauvaise image.
+- Un contrôle « en direct » comparait la copie au défilement pendant le mouvement ; ce retard normal le trompait et
+  faisait passer toute la copie en mode JavaScript (encore plus en retard), avec un redessin à chaque image : d'où
+  les à-coups.
+- Chaque bouton contenait 12 copies animées (4 côtés × rouge/vert/bleu pour l'arc-en-ciel) : lourd pour l'iPhone.
+Corrections :
+- Pendant un défilement ou un glissement de bannière, plus aucun JavaScript ne touche le verre : tout est joué par
+  Safari lui-même, en même temps que la page (animations liées au défilement de la page et du carrousel).
+- Cartes qui s'empilent en haut : chacune a une copie fixe « collée », affichée à l'instant où la vraie carte se colle
+  (les deux copies sont alors au même endroit, le passage ne se voit pas). Le JavaScript n'agit qu'à ce moment-là.
+- Le JavaScript ne suit plus que ce qu'il déplace lui-même (tirer la pile vers le bas, déplacer une carte).
+- Le contrôle de secours ne vérifie plus qu'au repos complet (deux images sans défilement) et il faut deux écarts
+  d'affilée pour passer en mode JavaScript.
+- Une seule copie par côté (4 au lieu de 12 par bouton). L'arc-en-ciel devient un liseré irisé sur le bord, qui ne
+  colore que ce qui est clair (rien sur le noir, comme le vrai).
+Vérifié dans Chrome : à chaque position (pile décollée, cartes collées en haut, bannière glissée, pile tirée), la copie
+est au pixel près sur les vraies cartes ; aucun JavaScript n'écrit dans le verre pendant un simple défilement ; fluidité
+identique à la version 225 ; mode clair et style iOS 18 inchangés. Non vérifié sur iPhone.
+
+LIQUID GLASS SUR IPHONE — PLUS AUCUNE COPIE À FAIRE SUIVRE (version 229)
+- Jusqu'à la version 228, la déformation du bord des boutons venait d'une copie de la page placée sous le verre, qu'il
+  fallait déplacer en même temps que tout ce qui bouge (défilement, cartes qui s'empilent, bannières). Sur iPhone,
+  c'est Safari qui fait bouger la page, de son côté : la moindre différence de timing donnait un bord qui saute,
+  clignote ou montre une mauvaise image.
+- Sur Safari (iPhone, iPad, Mac), le bord est maintenant calculé en direct par Safari lui-même, à partir de ce qui est
+  réellement sous le bouton, à chaque image :
+  · un anneau sur le bord où le contenu est étiré, flouté (3,4 pt) et éclairci ;
+  · un fin liseré extérieur où les couleurs sont décalées (dispersion façon arc-en-ciel), qui ne colore que le contenu
+    coloré (rien sur le noir).
+  Comme il n'y a plus de copie, rien ne peut être en retard ou décalé quand tu bouges, quoi qu'il se passe dessous.
+- Différence avec la copie : Safari ne permet pas de retourner/déformer en direct ce qui est derrière un élément ;
+  l'effet du bord est donc un étirement flou et lumineux plutôt qu'un reflet exact.
+- Chrome et les autres navigateurs gardent la version à copie (inchangée, vérifiée identique à la 228).
+- Mode clair : anneau plus discret. Style iOS 18, « Réduire la transparence » et « Augmenter le contraste » : rien.
+
+
+LIQUID GLASS SUR IPHONE — DISTORSION ET ARC-EN-CIEL PLUS MARQUÉS (version 230)
+Toujours calculé en direct par Safari à partir de ce qui est sous le bouton (aucune copie à faire suivre), en 3 couches :
+- Anneau du bord : ce qui passe sous le bord, et aussi ce qui est juste à côté du bouton (8 pt autour), y est étalé
+  (flou 4,8 pt), saturé et éclairci, de plus en plus fort vers le bord (sur 46 % du rayon) : le bord a l'air plus épais
+  et plus lumineux, comme du verre bombé qui concentre la lumière.
+- Arête, décomposée comme par un prisme : liseré chaud (rouge / orange, lumière ×1,55) sur le bord extérieur, liseré
+  froid (cyan / bleu) juste à l'intérieur. Les couleurs viennent du contenu : rien sur le noir (au repos, en haut,
+  les boutons sont identiques), arc-en-ciel net sur les cartes colorées, discret sur le gris.
+- Pas de mode de fusion (« multiply »…) : il obligerait le navigateur à isoler la barre du haut, et le verre ne verrait
+  plus la page derrière lui (essayé : intérieur des boutons assombri).
+- Le liseré de bord recalculé par le script (couleur relevée sous le bouton, mise à jour par à-coups pendant le
+  défilement) est coupé sur Safari : l'arête en direct le remplace, et plus aucun relevé ne tourne pendant un mouvement.
+- La lentille suit maintenant les mouvements du bouton lui-même : le « + » qui grossit quand on le maintient
+  (même durée, même courbe), la pilule « Payer avec le code » qui s'enfonce à l'appui. Si un bouton change de taille,
+  sa lentille s'efface aussitôt et revient à la bonne taille.
+Mode clair : le verre perdait son flou et devenait presque transparent à chaque défilement, glissement ou ouverture
+de carte (réglage de performance ancien) ; il garde maintenant le même aspect qu'au repos.
+Vérifié dans Chrome (mode Safari simulé) : lentille au pixel près sur les boutons à chaque position, pendant tout
+l'agrandissement du « + » (image par image) et l'appui sur « Payer » ; aucune erreur ; iOS 18 : rien.
+Chrome normal : identique pixel par pixel à la version 229 (iOS 26 et 18, sombre et clair). Non vérifié sur iPhone.
+
+
+LIQUID GLASS : VRAIE DISTORSION SUR IPHONE + BUGS CORRIGÉS (version 231)
+Distorsion, comme sur tes captures du vrai Cartes :
+- Sur iPhone (iOS 26.4 et plus), la vraie lentille revient : ce qui passe sous le bouton est recopié, puis retourné et
+  resserré dans le bord du verre. Dans la pilule, la moitié basse montre le contenu à l'envers ; dans le « + », on voit
+  le motif en croix. Réglage plus fort qu'en version 228 : bord sur 70 % du rayon, retournement ×0,72.
+- Le liseré arc-en-ciel chaud / froid de la version 230 reste par-dessus.
+- Pendant un défilement, aucun JavaScript ne touche le verre. La copie suit la page et les cartes qui se collent en
+  haut grâce aux animations liées au défilement. Depuis iOS 26.4, Safari les joue dans la même image que le
+  défilement : rien ne peut être en retard.
+- Garde-fous, avec à chaque fois l'anneau en direct de la version 230 qui prend le relais en fondu :
+  · test au démarrage ;
+  · au premier défilement, la copie s'efface jusqu'à ce qu'un contrôle au repos confirme qu'elle suit bien ;
+  · elle s'efface aussi pendant un rebond en haut ou en bas de la liste ;
+  · deux contrôles ratés : elle est coupée pour la session.
+  Sur un iOS plus ancien que 26.4, rien ne change par rapport à la version 230.
+Bugs corrigés (vus sur ton enregistrement) :
+- Barre du haut qui montait sous l'heure et l'îlot quand on fait défiler la liste.
+  Cause : un ancien correctif (v181) devinait un « décalage en double » des éléments collants d'après la position de la
+  barre. Or la barre bouge pendant l'ouverture d'une carte : il se trompait, et le mauvais état était même gardé.
+  Le décalage est maintenant mesuré par une sonde invisible, sans rien deviner.
+- Détail d'une carte qui sautait d'une vingtaine de points (croix sous l'heure, bas de la pile visible en bas de l'écran) :
+  un glissement sur le détail faisait défiler la liste derrière. Elle est bloquée tant que le détail est ouvert.
+- Rond blanc à la place du « + » et pilule dorée fantôme à la place de « Payer avec le code », à l'ouverture et à la
+  fermeture d'une carte : l'anneau en direct restait seul à l'écran. Il s'efface maintenant avec son bouton.
+- Suggestion fermée avec la croix : elle disparaissait d'un coup, puis 0,3 s de vide, puis saut. Maintenant elle
+  s'efface en rétrécissant, et la suivante glisse à sa place. Le carrousel n'a plus de calque « dos caché » : sur iPhone,
+  ce réglage peut faire disparaître le contenu d'un carrousel pendant qu'il glisse.
+- VoiceOver lisait « le Il y a 2 mois » dans la liste des transactions ; il lit maintenant « il y a 2 mois ».
+Plans des transactions :
+- Le plan du lieu, dans le détail d'une transaction, est enregistré sur l'iPhone et gardé quand une nouvelle version
+  s'installe : il s'affiche aussitôt, même sans connexion. Les 150 plans les plus récents sont gardés.
+- Supprimer l'app de l'écran d'accueil efface toujours tout : cartes, transactions, plans.
+Vérifié dans Chrome :
+- Chrome normal : identique pixel par pixel à la version 230 (iOS 26 et iOS 18, sombre et clair).
+- Mode Safari simulé :
+  · la copie qui a suivi le défilement est identique, au pixel près, à une copie refaite sur place, y compris avec des
+    cartes collées en haut et une barre qui se colle tard ;
+  · sans la copie, identique à la version 230 ;
+  · aucune erreur dans l'app.
+- Non vérifié sur iPhone.
+- Pour revenir au verre de la version 230 dans Safari, ajouter « ?lgc=0 » à l'adresse.
+
+
+NOUVELLE ICÔNE DE L'APP (version 232)
+- L'app a maintenant sa propre icône : trois cartes en éventail (bleu, jaune, corail) sur fond sombre, avec une puce
+  dorée sur la carte de devant. Ce n'est plus une imitation de l'icône d'Apple.
+  · iOS 26 (« icons/ios 26 logo.png ») : relief, reflets et ombres douces.
+  · iOS 18 (« icons/ios 18 logo.png ») : la même icône, plate.
+- Les icônes d'installation (Android, ordinateur) et celle des notifications de l'app sont les mêmes.
+- Pour voir la nouvelle icône sur l'iPhone : supprimer l'app de l'écran d'accueil puis la rajouter depuis Safari
+  (iOS garde l'ancienne image tant que l'app n'est pas rajoutée). Attention : retirer l'app efface ses données
+  (cartes, transactions, plans).
+- Pour remettre tes anciens logos : remplacer ces deux fichiers par les tiens, en gardant les mêmes noms.
+
+
+ICÔNE DE L'APP — FINITION (version 233)
+Même icône que la version 232 (trois cartes en éventail, bleu, jaune, corail, sur fond sombre), redessinée avec plus
+de soin. Défauts corrigés :
+- Bord des cartes : un liseré clair faisait tout le tour de chaque carte, comme un autocollant. La lumière vient
+  maintenant d'en haut : reflet fin sur le bord du haut seulement, bas des cartes légèrement assombri.
+- Ombres : elles sont douces et en deux couches (ombre portée + ombre de contact). En style iOS 18, l'ombre dure et
+  décalée, qui faisait comme un bord noir à droite des cartes, est remplacée par une ombre douce.
+- Éventail : les trois cartes tournent maintenant autour du même point, avec le même écart entre elles (11°).
+  Avant, chacune avait son propre centre et l'éventail paraissait posé au hasard.
+- Puce : dessin symétrique (pastille centrale et contacts alignés). Avant, le quadrillage était décentré.
+- Numéro de carte : 4 traits arrondis au lieu de 16 petits points et d'une ligne de nom ; les points devenaient une
+  bouillie sur l'écran d'accueil et dans les notifications.
+- Couleur : le haut de la carte de devant était délavé (presque rose pâle) ; il est maintenant d'un corail franc.
+- Fichiers plus légers (1024 px : 243 Ko en iOS 26, 97 Ko en iOS 18).
+Les icônes d'installation (Android, ordinateur), celle des notifications et la version « maskable » suivent.
+Sur l'iPhone : l'ancienne icône reste tant que l'app est sur l'écran d'accueil. Pour voir la nouvelle, il faut supprimer
+l'app puis la rajouter depuis Safari, ce qui efface ses données (cartes, transactions, plans).
+
+
+AUDIT DES ANIMATIONS, FAÇON APPLE (version 234)
+Passé en revue : 160 transitions, 153 animations par images clés, 62 animations pilotées par script, les gestes.
+Ce qui était déjà au niveau : ressorts avec vitesse du doigt au relâchement (tirer le détail, détail d'une transaction),
+chemins aller / retour symétriques des feuilles, animations sur « transform » et « opacity » presque partout.
+Corrigé :
+- Ouverture d'une carte interruptible. Si on touche « fermer » pendant que la carte monte, elle repart tout de suite
+  de l'endroit où elle est à l'écran. Avant : la fermeture n'était pas visible, la carte finissait sa montée, restait
+  environ 0,5 s en haut, puis apparaissait un instant en double (en haut et dans la pile). iOS 26 et iOS 18.
+  Toucher une carte pendant la fermeture reste ignoré, comme avant.
+- Retour d'appui immédiat. Sur un écran tactile, l'état « appuyé » du navigateur arrive en retard ou pas du tout.
+  Les boutons réagissent maintenant dès que le doigt se pose. Les styles d'appui sont ceux qui existaient déjà.
+  Lignes de liste et cartes : 70 ms d'attente, pour ne pas clignoter quand on fait défiler (iOS fait pareil).
+- Détail d'une transaction : le bouton retour et les deux liens du bas n'avaient aucun retour d'appui (la règle
+  prévue était écrasée par une autre). Ils en ont un.
+- « Réduire les animations » : l'ouverture et la fermeture d'une carte se font en fondu court (0,18 s et 0,15 s) au
+  lieu d'un changement sec. Aucun déplacement.
+Laissé tel quel, volontairement :
+- La chorégraphie d'ouverture / fermeture (relevée image par image sur le vrai Cartes) : durées et courbes inchangées.
+- Quelques animations de largeur (barre de recherche, îlot Face ID) : courtes, sur de petits éléments.
+Vérifié dans Chrome : au repos, identique pixel par pixel à la version 233 (iOS 26 et 18, sombre et clair, mode Safari
+simulé) ; interruption testée à 0,12 s, 0,3 s et 0,6 s, position de la carte continue à l'image près, aucun élément
+laissé caché ; aucune erreur dans l'app. Non vérifié sur iPhone.
+
+
+DÉTAIL D'UNE CARTE — VOILE NOIR DU HAUT ALLÉGÉ DANS LES TRANSACTIONS (version 235)
+- Quand on descend dans les transactions (la carte est sortie de l'écran), le voile noir sous l'heure et les boutons
+  était presque opaque : noir plein, puis 92 %. Les lignes disparaissaient en passant dessous.
+- Il reprend maintenant le profil mesuré sur ton enregistrement du vrai Cartes : noir à 48 % jusqu'à 62 pt du haut,
+  puis dégradé jusqu'à 0 vers 148 pt. Les transactions restent lisibles sous la barre.
+- Uniquement dans les transactions, iOS 26 sombre : tant que la carte est sous la barre, le voile d'avant est gardé
+  (fondu de 0,2 s entre les deux). Mode clair et iOS 18 : inchangés.
+- Vérifié dans Chrome : luminosité du fond de la liste sous le voile à 50 %, 64 %, 79 % et 89 % (à 5, 80, 100 et
+  120 pt), contre 52 %, 65 %, 80 % et 92 % sur le vrai. Le reste est identique pixel par pixel à la version 234.
+  Non vérifié sur iPhone.
+
+
+ANCIEN LOGO REMIS (version 236)
+- Les six fichiers du dossier « icons » sont de nouveau ceux d'avant la version 232 (ton logo, tel qu'il était de la
+  version 225 à la version 231), à l'identique : aucun n'a été redessiné ni retouché.
+- L'icône aux trois cartes en éventail (versions 232 à 235) est retirée de l'app.
+- Rien d'autre ne change par rapport à la version 235.
+- Sur l'iPhone : l'écran d'accueil garde l'image qu'il avait au moment où l'app a été ajoutée. Si tu avais rajouté
+  l'app avec l'icône aux trois cartes, il faut la supprimer puis la rajouter depuis Safari pour revoir l'ancien logo,
+  ce qui efface ses données (cartes, transactions, plans).
+
+
+LUEUR AUTOUR DE LA CARTE BAISSÉE (version 237)
+- Détail d'une carte, iOS 26 sombre : la lueur colorée autour de la carte (surtout visible au-dessus) est baissée de
+  40 % (opacité 0,47 -> 0,28). Sa forme et son flou ne changent pas.
+- Mode clair et iOS 18 : inchangés. Le reste est celui de la version 236.
+- Mesuré dans Chrome, juste au-dessus de la carte : 10 % de la luminosité de la carte avant, 6 % maintenant.
+  Non vérifié sur iPhone.
+- Pour régler encore : chercher « v237 : lueur » dans index.html et changer la valeur « --o:.28 ».
+
+
+AJOUT D'UNE CARTE — LE NOM DE BANQUE SUIT L'IMAGE (version 238)
+- Bug : sur « Validation de la carte », le texte nommait la banque trouvée d'après le numéro saisi (par exemple
+  « Banque Marocaine du Commerce Exterieur ») alors que la carte affichée gardait un de tes visuels (ADCB).
+  Cause : quand aucune image n'existe pour ce numéro, le visuel restait, mais le nom de banque était quand même
+  remplacé par celui du numéro.
+- Maintenant, tant que la carte garde un visuel, le nom de banque reste celui du visuel (son champ « banque » ou son
+  nom). Si le visuel n'a pas de nom, aucune banque n'est citée. Si une image est trouvée pour le numéro, elle remplace
+  le visuel et le nom de banque suit, comme avant.
+- Les cartes déjà ajoutées gardent le nom enregistré : il se corrige dans la fiche de la carte.
+- Vérifié dans Chrome : l'app et l'ajout de carte s'ouvrent sans erreur. Le parcours complet (numéro + visuel +
+  validation) n'a pas été rejoué, et rien n'a été vérifié sur iPhone.
+
+
+LUEUR AUTOUR DE LA CARTE — UN PEU PLUS (version 239)
+- Détail d'une carte, iOS 26 sombre : la lueur autour de la carte est légèrement remontée (opacité 0,28 -> 0,34).
+  Elle reste nettement plus discrète qu'avant la version 237 (0,47).
+- Rien d'autre ne change. Seule cette valeur a été modifiée ; pas de nouvelle vérification dans Chrome ni sur iPhone.
+- Pour régler encore : chercher « v237 : lueur » dans index.html et changer la valeur « --o:.34 ».
+
+
+LIQUID GLASS EN MODE CLAIR, MESURÉ SUR LE VRAI CARTES (version 240)
+Ton enregistrement du vrai Cartes (mode clair, défilement de la liste) a été relevé image par image sur le « + ».
+Ce qu'il montre :
+- Le verre est un voile blanc à environ 78 % : sa couleur = 0,24 × ce qui est dessous + 0,78 × blanc, sur une carte
+  sombre comme sur la page.
+- Ce qui passe dessous reste net (flou d'environ 2 pt) et se retourne dans le bord du verre.
+- Bord : fin liseré clair. Symboles : gris très foncé, ils ne changent pas de couleur selon le fond.
+- Rien ne change d'aspect pendant le défilement.
+Dans l'app (style iOS 26, mode clair), les boutons du haut et « Payer avec le code » :
+- flou 12 pt -> 2 pt, blanc 62 % -> 78 %, liseré clair au lieu d'un filet gris, symboles #3d3d3f ;
+- la lentille (contenu retourné dans le bord) se voit enfin en mode clair : le flou de 12 pt la noyait ;
+- mêmes valeurs au repos et pendant le défilement.
+Inchangés : mode sombre, style iOS 18, réglages « Réduire la transparence » et « Augmenter le contraste » (verre
+plein et filet contrasté gardés). Contraste des symboles sur le verre : au moins 6:1.
+Limites : l'enregistrement ne montre que le défilement en mode clair, aucun appui sur les boutons ; les réactions à
+l'appui n'ont donc pas pu être comparées. L'image de l'enregistrement est assombrie ; les rapports ci-dessus
+supposent un assombrissement uniforme.
+Vérifié dans Chrome (mode Safari simulé) : mode sombre et iOS 18 identiques pixel par pixel à la version 239.
+Non vérifié sur iPhone.
+
+
+LIQUID GLASS — DÉFORMATION ET FLOU RELEVÉS LIGNE PAR LIGNE SUR LE VRAI CARTES (version 241)
+Nouvelle mesure sur ton enregistrement du 19/11 (865 images) : pour chaque ligne à l'intérieur du « + », on retrouve
+la ligne du contenu qu'elle montre réellement (comparaison des variations dans le temps pendant le défilement).
+Ce que le vrai verre fait :
+- Au centre : le contenu est vu presque tel quel (grossi d'environ 1,14).
+- Bord du bas : épais, 42 % du rayon. Le contenu y est retourné et resserré (×0,78) ; au ras du bord on voit ce qui
+  est sous le centre du bouton.
+- Bord du haut : plus fin, 25 % du rayon, retourné ×0,64.
+- Flou : une bande claire de 4,3 pt ressort large de 6 à 7,7 pt, soit un flou d'environ 3,3 pt.
+Dans l'app, sur iPhone (Safari) :
+- La lentille prend ce profil : bas 42 % / ×0,78, haut 25 % / ×0,64, côtés entre les deux (non mesurables sur
+  l'enregistrement). Avant : 70 % du rayon et ×0,72 partout, réglé à l'œil : trop fort, tout le bouton était brouillé.
+  Mode sombre et mode clair.
+- Mode clair : flou du verre 2 pt -> 3,3 pt.
+Non repris : le léger grossissement du centre (×1,14).
+Vérifié dans Chrome : même mesure refaite sur l'app en mode Safari simulé (centre intact, retournement en bas à
+partir de la même hauteur que sur le vrai, à quelques points près, limité par le contenu de test) ; chemin Chrome
+normal identique à la version 240 (écart maximal 5 sur 255, invisible). Non vérifié sur iPhone.
+
+Version 242 — ajout de carte (style iOS 18)
+- Écran du code de validation : le logo Mastercard ou Visa est toujours affiché à côté de « Carte enregistrée ». Avant, un numéro dont le réseau n'était pas reconnu donnait une simple case grise. Sans indication, c'est le logo Mastercard qui est affiché.
+- Animations : un écran qui revenait au premier plan après « Retour » (ou après les conditions générales) rejouait son entrée une deuxième fois ; c'est corrigé. L'écran du dessous glisse maintenant avec celui qui arrive au lieu de sauter d'un coup. Corrigé aussi pour le style iOS 26, qui partage ce code.
+- « Données de la carte » : le passage de Nom / Numéro à Expiration / Code est une vraie poussée d'écran, dans les deux sens (iOS 18).
+- Polices : l'écran « Validation de la carte » (choix SMS / e-mail) reprend la typographie de l'écran du code (titre centré 31, texte 16). L'écran du code a le bouton « ‹ Retour » des autres écrans iOS 18.
+- Roue de la date d'expiration : l'année n'est plus coupée (« 202 » au lieu de « 2026 »).
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 243
+- iOS 18, écran « Validation de la carte » (choix SMS / e-mail) : retour à la présentation de la version 241 (titre à gauche, texte gris de même taille). Le changement de la version 242 n'était appuyé sur aucune capture du vrai Wallet.
+- Le reste de la version 242 est conservé (logo du réseau, animations, bouton Retour, roue de la date).
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 244 — ajout de carte (style iOS 26)
+- « Données de la carte » : le passage de Nom / Numéro à Expiration / Code est une vraie poussée d'écran, dans les deux sens, comme en iOS 18.
+- Le pavé numérique ne reste plus affiché par-dessus les conditions générales et les écrans suivants quand on appuie sur « Continuer » avec le pavé ouvert.
+- Déjà en place depuis la version 242 pour iOS 26 : un écran qui revient au premier plan ne rejoue plus son entrée (par exemple « Ajout de la carte » après « Accepter »), et l'écran du dessous glisse avec celui qui arrive.
+- Polices iOS 26 non modifiées : elles ont été mesurées sur des captures du vrai Wallet.
+- Pas de logo de réseau ajouté à l'écran du code iOS 26 : la ligne « Carte enregistrée » n'existe pas sur la capture réelle qui a servi de modèle.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 245 — ajout de carte recalé sur les deux vidéos du vrai Wallet (iOS 18 et iOS 26)
+Temps de chargement (mesurés sur les vidéos)
+- « Contact de l'émetteur de la carte… » : environ 11 s (avant : 20 à 40 s au hasard).
+- Après « Accepter » : Configuration 4 s, « Ajout à Cartes… » 6 à 7 s, carte ajoutée 2 à 3 s, puis l'écran de validation.
+- Vérification du code : environ 3 s en iOS 18, 2 s en iOS 26 (avant : 10 à 20 s).
+- Le réglage de chargement rapide garde ses anciennes durées courtes.
+iOS 18
+- Écran Apple Pay : le titre est le logo Apple Pay (pomme du système + « Pay ») au lieu du texte « Apple Pay ».
+- Écran de lecture de la carte refait : plein écran sombre, « Annuler » en haut à gauche, « Approchez de la carte », téléphone qui monte vers la carte, « Saisir les données manuellement » en simple texte.
+- Données de la carte : la roue de la date s'ouvre toute seule en arrivant sur Expiration / Code.
+- Ajout de la carte : lignes Nom et Numéro de carte (numéro entier), titre final « Carte ajoutée ».
+- Validation de la carte : titre centré sur deux lignes, texte blanc centré, bouton « Suivant ».
+- Code : plus de ligne « Carte enregistrée », « Suivant » en haut à droite, « Finir la validation plus tard » sous le champ, plus de bouton rond au-dessus du pavé, roue de chargement dans la ligne du code.
+iOS 26
+- « Carte activée » : le code saisi reste affiché.
+Les deux styles
+- « Utiliser comme carte par défaut » : roue de chargement dans le bouton avant le retour à Cartes.
+- Une carte sans image personnalisée affiche le logo Mastercard ou Visa sur son aperçu.
+- Non modifié : écrans « Carte activée » et « Définir comme carte par défaut » iOS 18 (déjà calés sur des captures d'écran nettes), polices iOS 26.
+- Testé dans Chrome uniquement, pas sur iPhone. Le logo Apple n'apparaît que sur un appareil Apple.
+
+Version 246 — iOS 18 : animation du haut à l'ouverture et à la fermeture d'une carte
+- Relevée image par image sur l'enregistrement d'écran du vrai Wallet (60 images/s).
+- À l'ouverture, « Cartes » et les boutons + / … ne disparaissent plus sur place : le titre monte, rétrécit et se floute pour devenir « OK », le bouton + glisse dans le bouton …, qui devient le cercle fin du détail. À la fermeture, le mouvement inverse.
+- Bouton « … » du détail : cercle de 22 pt, trait de 1,6 pt (avant 2,1), points de 3,2 pt espacés de 5 pt, bien centrés.
+- « OK » : 17 pt en demi-gras (avant 16 pt normal), aligné sur le titre « Cartes » ; le bouton « … » est aligné sur celui de l'accueil (marge de 22 pt au lieu de 13).
+- Rien d'autre ne change ; style iOS 26 identique à la version 245.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 247 — iOS 18 : haut de l'écran à l'ouverture / fermeture d'une carte (suite)
+- Comparaison refaite à la taille exacte de l'iPhone de l'enregistrement (414 × 896), image par image et aux mêmes instants.
+- Fermeture : les cartes situées au-dessus (ou la bannière) revenaient de 100 pt plus haut et passaient PAR-DESSUS le titre « Cartes » et les boutons + / … . Elles reviennent maintenant de 16 pt, légèrement rétrécies et floues, sans jamais couvrir l'en-tête, comme sur la vidéo. Même correction à l'ouverture (44 pt -> 12 pt).
+- « OK » : la version 246 l'avait décalé de 4,5 pt trop à droite (erreur de mesure : la poignée de l'enregistrement cachait le « O »). Il est replacé.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 248 — iOS 18 : ouverture et fermeture d'une carte refaites sur l'enregistrement d'écran (analyse complète)
+Méthode : les 607 images de l'enregistrement (60 i/s, 3 ouvertures et 3 fermetures) ont été mesurées ; la position de la carte a été suivie image par image et comparée à celle de l'app aux mêmes instants.
+- Fermeture, carte : sur le vrai Wallet elle part tout de suite à pleine vitesse (environ 32 pt par image) puis freine ; dans l'app elle démarrait doucement. Nouveau ressort (amortissement 0,84, réponse 0,56, vitesse initiale 6). Écart mesuré avec la vidéo : moins de 1,5 % de la course à chaque image.
+- Fermeture, cartes du dessus : elles réapparaissent à partir de 225 ms, floues puis nettes en 190 ms, 20 pt plus haut et légèrement rétrécies, et se posent lentement (ressort plus long).
+- Fermeture, cartes du dessous : elles remontent toutes ensemble à 513 ms (avant : 540 ms puis une par une).
+- Fermeture, liste des transactions : elle s'efface dès 150 ms (avant 235) et part vers le bas à vitesse constante.
+- Fermeture, en-tête : départ 20 ms plus tard.
+- Ouverture, carte : le ressort existant correspondait déjà à la vidéo (écart < 2 %), il n'est pas modifié.
+- Ouverture : en-tête décalé de 45 ms après le départ de la carte ; les cartes du dessus montent de 22 pt en rétrécissant ; les cartes du dessous deviennent floues plus tôt (150 ms).
+- Rien d'autre ne change ; style iOS 26 identique.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 249 — notification de paiement (style iOS 26) refaite sur la capture du vrai Wallet
+- Quand l'app est à l'écran, la notification est maintenant la bannière dessinée par l'app (logo de la banque + petite pastille Cartes), et plus la notification du système (icône de l'app, « from Cartes »). La notification du système ne sert plus que si l'app n'est pas visible.
+- Après un paiement (« Approcher du lecteur »), la notification de la banque arrive 2,6 s plus tard : nom de la banque, commerçant, montant. Elle remplace le message « Paiement enregistré dans l'historique » (gardé si les notifications de la carte sont coupées).
+- Mesures reprises au pixel (1179 px = 393 pt) : bannière de 364 × 77 pt à 14,3 pt des bords, coins de 21,3 pt, logo de 37 pt, pastille de 16 pt qui dépasse de 3 pt, texte à 65 pt, corps 15,6, banque et commerçant en demi-gras, montant en normal, heure en gris clair à 17,7 pt du bord, fond gris translucide flouté avec liseré clair, plus de poignée en bas.
+- Pastille : icône Cartes en couleurs (bleu, jaune, orange, poche beige).
+- Arrivée : la bannière descend du haut avec un léger rebond. Cette animation n'a pas pu être calée image par image (une capture fixe, pas de vidéo).
+- Style iOS 18 : apparence de la bannière inchangée.
+- Testé dans Chrome uniquement, pas sur iPhone. Dans mon navigateur de test, le flou derrière la bannière n'est pas rendu correctement : à vérifier sur iPhone.
+
+Version 250 — notification de paiement iOS 26 : contrôle chiffré contre la capture
+- Mesuré avec le même logo et le même texte que la capture : bannière, logo et position du texte tombent au pixel près (écart de 0 à 1 px sur 1179).
+- Pastille Cartes redessinée : elle était 1 pt trop haute et 0,5 pt trop à gauche, et son dessin était trop petit (61 % de la pastille au lieu de 77 %). Nouveau dessin : cartes bleue, jaune, orange, poche beige avec encoche.
+- Coins du logo de la banque : 8,7 pt.
+- Non vérifiable ici : la police San Francisco (absente de mon navigateur de test), le flou du fond, l'animation d'arrivée.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 251 — bannières de notification : le logo de l'app à la place du dessin
+- La petite pastille à côté du logo de la banque n'est plus redessinée : c'est le logo de l'app (fichier « icons/ios 26 logo.png » en style iOS 26, « icons/ios 18 logo.png » en style iOS 18).
+- Même chose pour les notifications de Cartes elle-même (carte prête, validation…) : la grande icône est le logo de l'app.
+- Remplacer ces deux fichiers suffit donc pour changer le logo partout.
+- iOS 18 : un nom de banque très long ne fait plus dépasser la bannière de l'écran.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 252 — retour aux vraies notifications uniquement
+- La bannière dessinée par l'app (introduite par erreur en version 249) n'est plus jamais affichée : seules les vraies notifications du système partent, comme avant la 249.
+- Après un paiement, la vraie notification (banque, commerçant, montant) part 2,6 s plus tard si les notifications sont autorisées ; sinon le message « Paiement enregistré dans l'historique » est conservé.
+- Limite d'Apple pour un site ajouté à l'écran d'accueil : la vraie notification affiche toujours l'icône de l'app et la ligne « from Cartes ». Le logo de la banque avec la petite pastille n'est pas possible ; la taille de la police est celle du système.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Correction (25 novembre) aux notes des versions 249 et 252
+- « Après un paiement, la notification part 2,6 s plus tard » : vérifié depuis, c'est faux en pratique. L'écran de paiement actuel (« Approchez du lecteur ») ne connaît ni le commerçant ni le montant, donc il ne crée pas de transaction et n'envoie pas de notification.
+- La notification de paiement part quand une transaction est ajoutée à une carte (0,45 s après l'ajout), si les notifications sont autorisées.
+
+Version 253 — photos de carte : zoom automatique et curseur « Zoom »
+- Quand la photo d'une carte a ses propres coins arrondis (avec du blanc, du noir ou une autre couleur unie autour), l'app mesure ces coins et agrandit l'image juste assez (en général 1 à 4 %) pour que ce bord disparaisse. Les coins de la carte restent les mêmes (13 pt).
+- C'est automatique pour toutes les cartes et tous les visuels déjà enregistrés, rien à refaire. Le réglage « Zoom » manuel s'ajoute par-dessus.
+- Une photo sans coins arrondis n'est pas agrandie.
+- Curseur « Zoom » redessiné (piste fine bleue et grise, pastille blanche ronde) : celui du système s'affichait mal. Il ne déclenche plus les gestes de la fenêtre pendant qu'on le fait glisser.
+- Testé dans Chrome uniquement, pas sur iPhone, et avec des photos de test (pas les vôtres).
+
+Version 254 — recherche par BIN : 6 et 8 chiffres, image du BIN en priorité
+- Image de la carte (site cardimages.imaginecurve.com) : l'app cherche d'abord l'image du BIN à 8 chiffres, puis celle à 6 chiffres, et prend la plus précise. C'était déjà le cas à l'ajout d'une carte ; c'est maintenant vrai aussi pour les cartes déjà enregistrées.
+- Priorité à l'image du BIN : pour une carte déjà enregistrée dont le numéro complet est connu, l'image trouvée remplace une fois le visuel de la carte (au prochain lancement), et la banque suit. Si vous remettez ensuite un visuel à la main, il est conservé.
+- Sans image pour ce BIN, la carte garde son visuel.
+- Nom de la banque retrouvé en ligne : il est mémorisé par BIN à 8 chiffres quand le numéro en a 8 (avant : par 6 chiffres, ce qui pouvait donner la banque d'une autre carte).
+- Limite : la base « recherche/ » (banque, réseau, niveau, pays) ne contient que des BIN à 6 chiffres.
+- Testé dans Chrome avec un faux site d'images (le vrai n'est pas joignable depuis mon environnement), pas sur iPhone.
+
+Version 255 — ajout de carte iOS 18 : « Numéro de carte » ne chevauche plus le numéro
+- Sur l'écran « Ajout de la carte / Carte ajoutée », la colonne des libellés était trop étroite (104 pt) : « Numéro de carte » passait par-dessus le numéro. Elle fait maintenant 146 pt et les quatre valeurs restent alignées.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 256 — iOS 18 : écrans du code, « Carte activée » et « Définir comme carte par défaut », d'après la nouvelle vidéo
+La vidéo est filmée de biais : les tailles sont prises en proportion de la largeur de l'écran, et les couleurs sont estimées en se servant du logo Mastercard de la carte comme repère.
+- Écran du code : la carte fait 128 pt de large (136 avant) et se place sous la ligne « Retour / Suivant » (elle était à côté). Texte « Saisissez votre code… » en corps 15 (17 avant). Ligne du code un peu plus claire.
+- « Carte activée » : la carte reste exactement à la même place et à la même taille que sur l'écran du code (avant : 146 pt, et elle sautait vers le haut) ; « Suivant » ne passe plus sous l'heure.
+- « Définir comme carte par défaut » : carte de 185 pt (215 avant) ; fond gris sombre comme les écrans précédents (il était noir).
+- Bleu du bouton « Utiliser comme carte par défaut » et des liens de ces écrans : un peu plus clair (#3f86ff / #4a8dff). C'est une estimation à partir d'une vidéo, pas une mesure sûre.
+- Le code qui se remplit tout seul dans la vidéo (code reçu par SMS) n'est pas ajouté à l'app, comme demandé.
+- Testé dans Chrome uniquement, pas sur iPhone.
+
+Version 257 — outil « Curve Checker » (nouvelle version) intégré
+- Ton outil amélioré remplace l'ancien dans "recherche/" (https://TON-SITE/recherche/) : il a en plus le bouton « Télécharger les images (ZIP) ».
+- Sa base de BIN est la même que celle de l'app (374 788 BIN, vérifié ligne par ligne) : rien à changer de ce côté. Elle ne contient toujours que des BIN à 6 chiffres.
+- Image de la carte : l'app fait maintenant comme l'outil. Elle vérifie d'abord que l'image existe (8 chiffres, puis 6 ; délai de 15 s comme l'outil), puis elle la récupère : en direct, sinon par les mêmes relais et dans le même ordre (images.weserv.nl, corsproxy.io, api.allorigins.win). Une réponse qui n'est pas une vraie image (page d'erreur) est refusée et le relais suivant est essayé.
+- L'image récupérée est rangée dans l'iPhone (sur la carte et dans « Mes visuels ») : elle s'affiche sans connexion, et le zoom automatique de la version 253 fonctionne aussi sur elle (avant, il ne pouvait pas la mesurer).
+- Les cartes qui ont déjà une image de BIN sont converties toutes seules au prochain lancement avec connexion. Si aucun relais ne répond, la carte garde l'image en ligne comme avant ; nouvel essai le lendemain.
+- Niveau de la carte dans le nom : les catégories composées sont reconnues avec la règle de l'outil (« PREPAID PLATINUM » → Platinum, « WORLD BUSINESS » → World…). Les noms déjà donnés ne changent pas.
+- Confidentialité : les relais ne voient que l'adresse de l'image, donc les 6 à 8 premiers chiffres, jamais le numéro complet.
+- Non ajouté dans l'app elle-même : les écrans de l'outil (générer des liens, vérifier une liste, ZIP, historique). Ils restent dans la page "recherche/".
+- Testé sur Chrome avec un faux serveur d'images (le vrai site n'est pas joignable depuis l'atelier). Pas vérifié sur iPhone ni avec les vrais relais.
+
+Version 258 — iOS 18, « Définir comme carte par défaut » : textes au même endroit que le vrai Wallet
+- Titre sur 3 lignes coupées comme sur la vidéo : « Définir comme carte » / « par défaut dans » / « Cartes ». Il était trop gros (34) et se coupait ailleurs ; il passe à 30/36 gras (en proportion de la largeur de l'écran).
+- Texte sur 2 lignes : « Cette carte sera automatiquement sélectionnée » / « lorsque vous utiliserez Apple Pay. », en 15/20 (il était en 17 sur 3 lignes).
+- Carte un peu plus grande (52 % de la largeur, elle était à 47 %) : sur la vidéo, la notification cachait le haut de la carte et m'avait fait sous-estimer sa taille à la version 256.
+- Les coupures de lignes sont fixées dans l'app : elles ne dépendent plus de la police.
+- Boutons du bas et iOS 26 : inchangés.
+- Mesures prises sur une vidéo filmée de biais puis redressée : précision d'environ 3 points en hauteur. Testé sur Chrome seulement, pas sur iPhone.
+
+Version 259 — iOS 18 : coins de la petite carte presque carrés pendant la validation
+- Écrans du code, « Carte activée » et « Définir comme carte par défaut » : sur la vidéo du vrai Wallet, la petite carte a des coins presque carrés. Le rayon passe de 11 px à 3,2 px (carte de 128 px) et à 5 px (carte de l'écran « par défaut »), soit environ 2,5 % de la largeur comme sur la vidéo.
+- Les cartes de l'accueil, du détail et d'iOS 26 gardent leurs coins.
+- Testé sur Chrome seulement, pas sur iPhone.
+
+Version 260 — iOS 18 : écran du code de validation, textes plus gras
+- Comme sur la vidéo du vrai Wallet : la phrase « Saisissez votre code de validation… », « Finir la validation plus tard » et « Retour » passent en demi-gras ; « Code de validation » passe en gras ; les chiffres saisis passent en demi-gras.
+- Le texte gris « Saisissez le code » reste fin, comme sur la vidéo. Une fois le code validé, la ligne redevient fine et grisée, comme sur la vidéo.
+- Le titre « Validation de la carte » était déjà en gras : inchangé. Les autres écrans et iOS 26 : inchangés.
+- Testé sur Chrome seulement, pas sur iPhone.
+
+Version 261 — iOS 18 : écran du code, phrase sur une seule ligne et en gras
+- La phrase sous « Validation de la carte » (« Saisissez votre code de validation… ») prend toute la largeur de l'écran et tient sur une seule ligne, comme sur la vidéo du vrai Wallet. Elle passe en gras (elle était en demi-gras depuis la version 260).
+- La ligne « Code de validation » et le lien en dessous remontent d'autant (20 px).
+- Limite : avec un nom de banque très long, la phrase passe quand même sur deux lignes plutôt que d'être coupée.
+- Testé sur Chrome seulement, pas sur iPhone.
+
+Version 262 — iOS 18, mode sombre : fond plus gris pendant la validation
+- Écrans du code, « Carte activée » et « Définir comme carte par défaut » : le fond passe de #1c1c1e à #2c2c2e (plus gris), pour ressembler à la vidéo du vrai Wallet. La ligne « Code de validation » garde son gris (#3a3a3c) : elle se détache moins du fond, comme sur la vidéo.
+- Couleur choisie à l'œil d'après la vidéo (filmée, donc couleurs approximatives). Mode clair et iOS 26 : inchangés.
+- Testé sur Chrome seulement, pas sur iPhone.
+
+Version 263 — iOS 18, mode sombre : phrase de l'écran du code un peu plus grise
+- La phrase sous « Validation de la carte » passe du blanc à un gris clair (#d1d1d6). Le titre reste blanc.
+- Le fond plus gris de la version 262 est retiré (retour à #1c1c1e sur les trois écrans) : la demande portait sur le texte, pas sur le fond.
+- Sur la vidéo, cette phrase est à peine moins blanche que le titre ; la teinte est donc choisie à l'œil.
+- Testé sur Chrome seulement, pas sur iPhone.
+
+Version 264 — iOS 26 : polices de l'écran « Carte bancaire » calées sur ta capture du vrai Wallet ; nom de la banque (jamais « Visa »)
+Écran « Carte bancaire » (mesuré sur ta capture du vrai Wallet, prise sur le même iPhone) :
+- Titre « Carte bancaire » et texte gris : 22/28 au lieu de 20/28. Ils étaient 9 % trop petits, d'où des retours à la ligne différents (« dans les apps et dans les / magasins acceptant les / paiements sans contact. » sur le vrai Wallet).
+- Le texte fin du bas et « Continuer » avaient déjà la bonne police (identiques au pixel sur les deux captures).
+- Chiffres « •••• 9112 » des cartes de démonstration : espacés comme sur le vrai Wallet, points un peu plus petits.
+- Face ID : 33 px au lieu de 30, trait un peu plus épais. Pictogramme bleu (poignée de main) redessiné d'après la capture, 30 × 24, 2 px plus bas.
+- Bouton « Continuer » : 52 px de haut et 1 px plus bas ; bleus du bouton, du lien et des pictogrammes repris de la capture (couleurs Display P3).
+- Non changé : le bouton rond « retour » (sur ta capture du vrai Wallet il est presque transparent avec un simple anneau, le nôtre est plus clair avec une ombre) et le flou au-dessus du pictogramme (plus fort sur le vrai Wallet). À dire si tu veux que je les aligne.
+Nom de la banque :
+- Les phrases « Saisissez votre code de validation … », « Saisissez le code affiché dans l'app … » et le titre des conditions n'utilisent plus jamais le nom du réseau (Visa, Mastercard…) à la place de la banque.
+- Cause : quand la base « recherche/ » de Curve Checker n'a pas la banque pour un BIN, la recherche en ligne échouait et l'app mettait « Visa » à la place. Près de la moitié des BIN de la base (180 473 sur 374 788) n'ont pas de nom de banque.
+- Maintenant : base « recherche/ » d'abord ; sinon recherche en ligne (binlist.net en direct, puis par les relais de Curve Checker) ; sinon la phrase devient « Saisissez votre code de validation reçu par SMS. ». Une carte déjà enregistrée avec « Visa » comme banque est traitée comme sans banque.
+- Limite : si ni la base ni la recherche en ligne ne connaissent la banque, l'app ne peut pas la deviner ; on peut la saisir dans la fiche de la carte.
+- Testé sur Chrome seulement (police différente de l'iPhone : les retours à la ligne n'ont pas pu être vérifiés), recherche en ligne non testée (pas d'accès réseau dans l'atelier).
+
+Version 265 — app réservée au mobile : styles « ordinateur » retirés
+- Retiré : le cadre arrondi autour de l'app sur grand écran (2 blocs, à partir de 760 px de large avec une souris), le centrage des fiches à 430 px sur écran large (3 blocs, à partir de 520 px) et l'effet au survol de la souris sur les cartes. La règle « fiche en pleine largeur » s'applique maintenant toujours.
+- Gardé : les réglages pour petits iPhone (365 px et moins) et grands iPhone (414 px et plus), et tout ce qui concerne le toucher.
+- Sur iPhone, rien ne change à l'écran : ces styles ne s'y appliquaient jamais (accueil et détail identiques au pixel à la version 264, iOS 18 et 26, sombre et clair). Ce nettoyage ne corrige donc pas de bug à lui seul.
+- Sur ordinateur, l'app s'affiche maintenant en pleine fenêtre, sans cadre.
+- Déjà en place avant cette version : pas de zoom au toucher, pas de surbrillance au tap, hauteur d'écran mobile, zones sûres de l'iPhone.
+- Testé sur Chrome en taille iPhone seulement, pas sur iPhone.

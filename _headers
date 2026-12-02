@@ -1,0 +1,5 @@
+/recherche/bin/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
+/carte/*
+  Cache-Control: public, max-age=604800
