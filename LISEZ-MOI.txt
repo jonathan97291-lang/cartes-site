@@ -821,3 +821,13 @@ Fluidité (sur l'enregistrement, l'iPhone tombe à environ 40 images/s pendant l
 - Le rythme et les trajectoires ne changent pas ; à l'ouverture, le flou de la pile est légèrement différent là où les cartes se chevauchent.
 Ce que je n'ai pas pu vérifier : la fluidité réelle. Elle ne se mesure que sur l'iPhone ; un nouvel enregistrement d'écran dira si les 40 images/s ont disparu.
 Non changé : iOS 18, le mode clair, la chorégraphie elle-même. Testé sur Chrome seulement (image par image, horloge contrôlée), pas sur iPhone.
+
+────────────────────────────────────────
+VERSION 267 — Ouverture / fermeture d'une carte plus fluide (iOS 26)
+────────────────────────────────────────
+• Le flou des autres cartes et de la liste pendant le mouvement est retiré :
+  elles s'effacent et reviennent en fondu seul (mêmes durées). C'est le flou
+  sur de grandes surfaces qui faisait chuter le nombre d'images par seconde.
+• Les petits flous (titre, bouton X, bouton du code) sont conservés.
+• iOS 18 : inchangé.
+• Vérifié dans Chrome image par image ; fluidité non mesurée sur iPhone.
