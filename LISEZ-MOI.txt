@@ -831,3 +831,16 @@ VERSION 267 — Ouverture / fermeture d'une carte plus fluide (iOS 26)
 • Les petits flous (titre, bouton X, bouton du code) sont conservés.
 • iOS 18 : inchangé.
 • Vérifié dans Chrome image par image ; fluidité non mesurée sur iPhone.
+
+────────────────────────────────────────
+VERSION 268 — Nom de la carte : banque + réseau + niveau
+────────────────────────────────────────
+• À l'ajout, la carte s'appelle maintenant « BNP Paribas Visa Premier »,
+  « Caisse d'Épargne Visa Classic »… au lieu de « Visa Classic » seul.
+  La banque vient du BIN (base Curve Checker de l'app, sinon recherche en ligne).
+• Si la banque arrive plus tard (recherche en ligne, image trouvée), le nom suit.
+• Un nom tapé à la main n'est jamais modifié.
+• Les cartes déjà enregistrées avec l'ancien nom automatique prennent le nouveau
+  une seule fois au lancement.
+• Le bot Telegram n'est pas utilisé (choix : base de l'app, immédiate, hors ligne).
+• Vérifié dans Chrome (iOS 18 et 26) ; pas sur iPhone.

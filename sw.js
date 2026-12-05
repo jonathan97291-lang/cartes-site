@@ -1,4 +1,4 @@
-const C='poche-static-v267';
+const C='poche-static-v268';
 const A=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/ios%2026%20logo.png?v=236','icons/ios%2018%20logo.png?v=236'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A).catch(()=>{})).then(()=>self.skipWaiting()))});
 /* v231 : les plans des transactions (poche-plans-…) sont gardés d'une version à l'autre */
