@@ -844,3 +844,21 @@ VERSION 268 — Nom de la carte : banque + réseau + niveau
   une seule fois au lancement.
 • Le bot Telegram n'est pas utilisé (choix : base de l'app, immédiate, hors ligne).
 • Vérifié dans Chrome (iOS 18 et 26) ; pas sur iPhone.
+
+────────────────────────────────────────
+VERSION 269 — Bot BIN Telegram en secours pour le nom de la banque
+────────────────────────────────────────
+• Réglages (« En savoir plus » en iOS 26) → Nom des cartes → Bot BIN Telegram.
+  Page bot/ : clé API de my.telegram.org (api_id, api_hash), ton numéro, le code
+  reçu dans Telegram (et ton mot de passe Telegram s'il y en a un). Une seule fois.
+• Ensuite, si la banque d'une carte n'est trouvée ni dans la base Curve Checker ni
+  en ligne, l'app envoie « /bin » + les 6 premiers chiffres à @PegasusBIN_bot depuis
+  ton compte, lit la réponse (banque, réseau, niveau) et nomme la carte avec.
+• Chaque BIN n'est demandé qu'une fois (réponse gardée sur l'iPhone).
+• Page bot/ : bouton « Demander au bot » pour tester, avec la réponse brute affichée.
+  Si la banque reste vide alors que le bot l'a donnée, envoyer une capture.
+• Librairie Telegram (GramJS 2.26.22) incluse dans bot/gramjs.js, chargée
+  seulement quand le bot sert ; rien ne change si tu ne le connectes pas.
+• Vérifié dans Chrome : chargement, lecture des réponses, secours simulé,
+  aucun changement visuel ailleurs. La vraie connexion à Telegram n'a pas pu être
+  testée d'ici (Telegram bloqué dans mon espace de travail) : à tester sur l'iPhone.
