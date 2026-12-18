@@ -862,3 +862,19 @@ VERSION 269 — Bot BIN Telegram en secours pour le nom de la banque
 • Vérifié dans Chrome : chargement, lecture des réponses, secours simulé,
   aucun changement visuel ailleurs. La vraie connexion à Telegram n'a pas pu être
   testée d'ici (Telegram bloqué dans mon espace de travail) : à tester sur l'iPhone.
+
+────────────────────────────────────────
+VERSION 270 — Plus de flou en bas + mises à jour qui arrivent vraiment
+────────────────────────────────────────
+• L'enregistrement du 18/12 montrait encore les flous de la version 266 (pile et
+  « Dernières transactions » floutées à l'ouverture et à la fermeture) : l'iPhone
+  n'avait pas reçu les versions 267 à 269. iOS garde l'app ouverte en arrière-plan
+  et ne recharge pas la page tant qu'on ne la ferme pas à la main.
+• Maintenant, au lancement et à chaque retour dans l'app, elle regarde maj.json et
+  se recharge toute seule si une version plus récente existe (jamais pendant un ajout
+  de carte, une carte ouverte ou un paiement ; une seule fois par version).
+• La page elle-même est toujours revérifiée en ligne par le service worker.
+• Bouton « Payer avec le code » : fondu seul, sans flou (c'était le dernier flou
+  en bas de l'écran à l'ouverture et à la fermeture d'une carte).
+• À faire une seule fois : fermer l'app (balayer vers le haut) et la rouvrir.
+• Vérifié dans Chrome ; pas sur iPhone.
